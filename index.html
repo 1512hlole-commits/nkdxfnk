@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>عالم AI | المنصة التقنية الأولى 2026</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700&family=Kufam:wght@700;900&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-body: #0a0e17; --bg-card: #141b2d; --text-main: #ffffff;
+            --text-muted: #94a3b8; --primary: #8b5cf6; --secondary: #0ea5e9; --border: #2d3748;
+        }
+        [data-theme="light"] {
+            --bg-body: #f8fafc; --bg-card: #ffffff; --text-main: #0f172a;
+            --text-muted: #64748b; --primary: #6d28d9; --secondary: #0284c7; --border: #e2e8f0;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; transition: all 0.6s cubic-bezier(0.4, 0, 0.2, 1); font-family: 'Cairo', sans-serif; }
+        body { background-color: var(--bg-body); color: var(--text-main); overflow-x: hidden; scroll-behavior: smooth; }
+        .container { width: 92%; max-width: 1400px; margin: 0 auto; }
+        
+        /* --- شريط احدث الأخبار المتحرك --- */
+        .top-bar { 
+            background: var(--bg-card); 
+            border-bottom: 1px solid var(--border); 
+            height: 45px;
+            display: flex;
+            align-items: center;
+            overflow: hidden;
+            position: relative;
+            z-index: 1001;
+        }
+        .ticker-title {
+            background: var(--primary);
+            color: white;
+            padding: 0 20px;
+            height: 100%;
+            display: flex;
+            align-items: center;
+            font-weight: bold;
+            z-index: 2;
+            position: relative;
+            white-space: nowrap;
+            box-shadow: 5px 0 15px rgba(0,0,0,0.2);
+        }
+        .ticker-wrapper {
+            flex-grow: 1;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+        }
+        .ticker-content {
+            display: inline-block;
+            white-space: nowrap;
+            padding-right: 100%; /* بداية الحركة */
+            animation: ticker 30s linear infinite;
+        }
+        .ticker-content:hover {
+            animation-play-state: paused; /* يتوقف عند مرور الماوس */
+        }
+        .ticker-item {
+            display: inline-block;
+            padding: 0 30px;
+            color: var(--text-main);
+            text-decoration: none;
+            font-size: 0.9rem;
+        }
+        .ticker-item span {
+            color: var(--secondary);
+            margin-left: 10px;
+            font-weight: bold;
+        }
+
+        @keyframes ticker {
+            0% { transform: translateX(0); }
+            100% { transform: translateX(100%); }
+        }
+        /* ------------------------------- */
+
+        header { background: var(--bg-body); border-bottom: 1px solid var(--border); position: sticky; top: 0; z-index: 1000; padding: 12px 0; backdrop-filter: blur(12px); }
+        .nav-wrapper { display: flex; justify-content: space-between; align-items: center; }
+        .logo { font-family: 'Kufam'; font-size: 1.8rem; font-weight: 900; color: var(--primary); cursor: pointer; text-shadow: 0 0 10px var(--primary); }
+        
+        .main-nav { display: flex; gap: 10px; flex-wrap: wrap; }
+        .main-nav a { color: var(--text-main); padding: 8px 12px; font-weight: 700; cursor: pointer; text-decoration: none; border-radius: 8px; font-size: 0.95rem; }
+        .main-nav a:hover { background: rgba(139, 92, 246, 0.15); color: var(--primary); }
+
+        .theme-toggle { background: var(--primary); color: white; border: none; padding: 10px 20px; border-radius: 25px; cursor: pointer; font-weight: bold; box-shadow: 0 4px 15px rgba(0,0,0,0.3); }
+
+        /* السلايدر المتبادل */
+        .hero-viewport { padding: 30px 0; height: 550px; }
+        .slider-grid { display: grid; grid-template-columns: 1.8fr 1fr 1fr; gap: 20px; height: 100%; }
+        
+        .hero-card { position: relative; border-radius: 24px; overflow: hidden; cursor: pointer; border: 2px solid transparent; background: var(--bg-card); box-shadow: 0 10px 30px rgba(0,0,0,0.5); }
+        .hero-card img { width: 100%; height: 100%; object-fit: cover; filter: brightness(0.5); }
+        .hero-card .info { position: absolute; bottom: 0; padding: 30px; background: linear-gradient(transparent, rgba(0,0,0,1)); width: 100%; }
+        .hero-card h2 { font-size: 1.1rem; line-height: 1.4; transition: font-size 0.6s; }
+        
+        .pos-0 { grid-column: 1; grid-row: 1 / 3; border-color: var(--primary); } 
+        .pos-0 h2 { font-size: 2.2rem; font-family: 'Kufam'; }
+        .pos-1 { grid-column: 2; }
+        .pos-2 { grid-column: 3; }
+
+        /* الأقسام والصفحات */
+        .page { display: none; padding-bottom: 50px; }
+        .page.active { display: block; animation: slideIn 0.5s ease-out; }
+        @keyframes slideIn { from { opacity: 0; transform: translateX(20px); } to { opacity: 1; transform: translateX(0); } }
+
+        .section-block { padding: 50px 0; border-bottom: 1px solid var(--border); }
+        .section-title { font-family: 'Kufam'; font-size: 2.2rem; margin-bottom: 35px; border-right: 8px solid var(--secondary); padding-right: 15px; color: var(--primary); }
+
+        .news-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 30px; }
+        .card { background: var(--bg-card); border-radius: 20px; overflow: hidden; border: 1px solid var(--border); }
+        .card:hover { transform: translateY(-12px); border-color: var(--secondary); box-shadow: 0 15px 40px rgba(0,0,0,0.4); }
+        .card img { width: 100%; height: 220px; object-fit: cover; }
+        .card-body { padding: 25px; }
+        .card-body h3 { margin-bottom: 12px; font-size: 1.3rem; }
+        .tag { background: var(--primary); color: white; padding: 2px 10px; border-radius: 5px; font-size: 0.8rem; margin-bottom: 10px; display: inline-block; }
+
+        footer { background: var(--bg-card); padding: 70px 0 30px; border-top: 1px solid var(--border); margin-top: 80px; }
+        .footer-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 50px; }
+        .footer-logo { font-family: 'Kufam'; font-size: 2rem; color: var(--primary); margin-bottom: 20px; }
+        .footer-links h4 { margin-bottom: 25px; color: var(--secondary); font-size: 1.2rem; }
+        .footer-links li { list-style: none; margin-bottom: 12px; color: var(--text-muted); cursor: pointer; font-weight: 600; }
+        .footer-links li:hover { color: var(--primary); padding-right: 5px; }
+
+        @media (max-width: 900px) {
+            .slider-grid { grid-template-columns: 1fr; height: auto; }
+            .hero-card { height: 300px; }
+            .pos-0 h2 { font-size: 1.5rem; }
+            .main-nav { display: none; }
+        }
+
+        /* تنسيق اللوجو في الهيدر */
+.logo-container { cursor: pointer; display: flex; align-items: center; }
+.main-logo { height: 65px; width: auto; display: block; }
+
+/* تنسيق اللوجو في الفوتر */
+.footer-logo { height: 55px; width: auto; margin-bottom: 15px; }
+
+@media (max-width: 768px) {
+    .main-logo { height: 50px; } /* تصغير الحجم قليلاً للموبايل */
+}
+    </style>
+</head>
+<body data-theme="dark">
+
+    <div class="top-bar">
+        <div class="ticker-title">أحدث الأخبار</div>
+        <div class="ticker-wrapper">
+            <div class="ticker-content">
+                <a href="#" class="ticker-item"><span>•</span> إطلاق OpenAI لنظام GPT-6 بقدرات تفكير بشري كاملة.</a>
+                <a href="#" class="ticker-item"><span>•</span> انخفاض تكلفة معالجات الذكاء الاصطناعي بنسبة 40%.</a>
+                <a href="#" class="ticker-item"><span>•</span> آبل تعلن عن نظارة Vision Pro 3 بوزن أخف وتقنيات AR مذهلة.</a>
+                <a href="#" class="ticker-item"><span>•</span> أول عملية جراحية ناجحة بالكامل بواسطة روبوت في دبي.</a>
+                <a href="#" class="ticker-item"><span>•</span> ناسا تستخدم التعلم العميق لاكتشاف كوكب جديد صالح للحياة.</a>
+            </div>
+        </div>
+    </div>
+
+    <header>
+        <div class="container nav-wrapper">
+            <div class="logo" onclick="showPage('home')">عالم AI<span>.</span></div>
+            <nav class="main-nav">
+                <a onclick="showPage('home')">الرئيسية</a>
+                <a onclick="showPage('ai')">ذكاء اصطناعي</a>
+                <a onclick="showPage('dev')">برمجة</a>
+                <a onclick="showPage('cyber')">أمن سيبراني</a>
+                <a onclick="showPage('meta')">واقع افتراضي</a>
+                <a onclick="showPage('phone')">أجهزة و هواتف</a>
+            </nav>
+            <button class="theme-toggle" onclick="toggleTheme()" id="themeBtn">الوضع الصباحي ☀️</button>
+        </div>
+    </header>
+
+    <div id="home-page" class="page active">
+        <section class="container hero-viewport">
+            <div class="slider-grid" id="mainSlider">
+                <div class="hero-card pos-0" id="c0">
+                    <img src="https://images.unsplash.com/photo-1677442136019-21780ecad995?w=1000">
+                    <div class="info"><span class="tag">خاص</span><h2>ثورة الـ GPT-6 تبدأ اليوم: كيف سيتغير عمل المبرمجين للأبد؟</h2></div>
+                </div>
+                <div class="hero-card pos-1" id="c1">
+                    <img src="https://images.unsplash.com/photo-1550751827-4bd374c3f58b?w=600">
+                    <div class="info"><span class="tag">أمن</span><h2>أنظمة الدفاع السيبراني الذاتية تصد هجوماً عالمياً</h2></div>
+                </div>
+                <div class="hero-card pos-2" id="c2">
+                    <img src="https://images.unsplash.com/photo-1485827404703-89b55fcc595e?w=600">
+                    <div class="info"><span class="tag">روبوتات</span><h2>روبوتات الخدمة المنزلية: هل تصبح واقعاً في 2026؟</h2></div>
+                </div>
+            </div>
+        </section>
+
+        <section class="container section-block"><h2 class="section-title">قسم الذكاء الاصطناعي</h2><div class="news-grid" id="grid-ai-home"></div></section>
+        <section class="container section-block"><h2 class="section-title">قسم تطوير البرمجيات</h2><div class="news-grid" id="grid-dev-home"></div></section>
+        <section class="container section-block"><h2 class="section-title">قسم الأمن السيبراني</h2><div class="news-grid" id="grid-cyber-home"></div></section>
+    </div>
+
+    <div id="ai-page" class="page"><div class="container section-block"><h2 class="section-title">أرشيف الذكاء الاصطناعي</h2><div class="news-grid" id="grid-ai-full"></div></div></div>
+    <div id="dev-page" class="page"><div class="container section-block"><h2 class="section-title">أرشيف التطوير والبرمجة</h2><div class="news-grid" id="grid-dev-full"></div></div></div>
+    <div id="cyber-page" class="page"><div class="container section-block"><h2 class="section-title">أرشيف الأمن السيبراني</h2><div class="news-grid" id="grid-cyber-full"></div></div></div>
+    <div id="meta-page" class="page"><div class="container section-block"><h2 class="section-title">الواقع الافتراضي</h2><div class="news-grid" id="grid-meta-full"></div></div></div>
+    <div id="phone-page" class="page"><div class="container section-block"><h2 class="section-title">أجهزة و هواتف</h2><div class="news-grid" id="grid-meta-full"></div></div></div>
+
+    <footer>
+        <div class="container footer-grid">
+            <div>
+                <div class="footer-logo">عالم AI</div>
+                <p style="color: var(--text-muted); line-height: 1.8;">المنصة الإخبارية التقنية الأضخم لمواكبة تسارع الذكاء الاصطناعي. نغطي المستقبل قبل حدوثه.</p>
+            </div>
+            <div class="footer-links">
+                <h4>الأقسام الرئيسية</h4>
+                <li onclick="showPage('ai')">ذكاء اصطناعي</li>
+                <li onclick="showPage('dev')">تطوير البرمجيات</li>
+                <li onclick="showPage('cyber')">أمن سيبراني</li>
+                <li onclick="showPage('phone')">أجهزةو هواتف</li>
+            </div>
+            <div class="footer-links">
+                <h4>تواصل معنا</h4>
+                <li>عن عالم AI</li>
+                <li>سياسة الخصوصية</li>
+                <li>اتصل بنا</li>
+            </div>
+        </div>
+        <div class="container" style="text-align: center; margin-top: 50px; padding-top: 30px; border-top: 1px solid var(--border); color: var(--text-muted);">
+            جميع الحقوق محفوظة لـ <b>عالم AI</b> © 2026 | رئيس التحرير: <b>أحمد علي عُكة</b>
+        </div>
+    </footer>
+
+    <script>
+        // نظام التبديل بين الصفحات
+        function showPage(pageId) {
+            document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+            const target = document.getElementById(pageId + '-page');
+            if(target) target.classList.add('active');
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        // سلايدر التبادل
+        let posOrder = [0, 1, 2];
+        function rotateSlider() {
+            posOrder.push(posOrder.shift()); 
+            for (let i = 0; i < 3; i++) {
+                const card = document.getElementById('c' + i);
+                card.className = 'hero-card pos-' + posOrder.indexOf(i);
+            }
+        }
+        setInterval(rotateSlider, 3000);
+
+        // ملء البيانات
+        const newsContent = {
+            ai: [
+                { title: "التعلم الذاتي العميق: كيف تتدرب الآلة بدون بشر؟", img: "https://images.unsplash.com/photo-1555255707-c07966088b7b?w=500" },
+                { title: "أدوات AI الجديدة للمصممين في 2026", img: "https://images.unsplash.com/photo-1614850523296-d8c1af93d400?w=500" }
+            ],
+            dev: [
+                { title: "لغة برمجة جديدة تعتمد على التفكير المنطقي المباشر", img: "https://images.unsplash.com/photo-1516116216624-53e697fedbea?w=500" },
+                { title: "مستقبل الـ DevOps مع الحوسبة الكمومية", img: "https://images.unsplash.com/photo-1518433278988-29bc82d244a2?w=500" }
+            ],
+            cyber: [
+                { title: "كيف تحمي بياناتك من فيروسات الجيل الخامس؟", img: "https://images.unsplash.com/photo-1563986768609-322da13575f3?w=500" },
+                { title: "تشفير 'لا يمكن كسره' يظهر للنور في 2026", img: "https://images.unsplash.com/photo-1510511459019-5dee995ad3ff?w=500" }
+            ]
+        };
+
+        function populate() {
+            Object.keys(newsContent).forEach(cat => {
+                const gridHome = document.getElementById(`grid-${cat}-home`);
+                const gridFull = document.getElementById(`grid-${cat}-full`);
+                newsContent[cat].forEach(item => {
+                    const html = `<div class="card"><img src="${item.img}"><div class="card-body"><h3>${item.title}</h3><p>مارس 2026 | عالم AI ميديا</p></div></div>`;
+                    if(gridHome) gridHome.innerHTML += html;
+                    if(gridFull) gridFull.innerHTML += html;
+                });
+            });
+        }
+        populate();
+
+        // وضع ليلي/صباحي
+        function toggleTheme() {
+            const body = document.body;
+            const isDark = body.getAttribute('data-theme') === 'dark';
+            body.setAttribute('data-theme', isDark ? 'light' : 'dark');
+            document.getElementById('themeBtn').innerText = isDark ? "🌙" : "☀️";
+        }
+    </script>
+</body>
+</html>
+
+
+
+
+
